@@ -5,7 +5,7 @@ CoreBTS's ShieldMVVM is a .NET MAUI MVVM framework that provides type-safety for
 
 This wiki will go over all the concepts and support that Shield MVVM brings to developers. If you have any questions, please don't hesitate to ask!
 
-## [Setup]
+## [Setup](setup)
 In order to hookup the Navigation, Pages, and Dialogs, a developer must call .UseShieldMVVM() off the MauiAppBuilder at the start of the program. Dialogs also require CommunityToolkit, so developers must also call .UseMauiCommunityToolkit(). 
 
 [See details on the parameters...](setup)
