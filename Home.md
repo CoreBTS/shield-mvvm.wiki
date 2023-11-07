@@ -1,5 +1,5 @@
 # Shield MVVM
-#### _Protects you with type-safety, everywhere_
+_Protects you with type-safety, everywhere_
 
 CoreBTS's ShieldMVVM is a .NET MAUI MVVM framework that provides type-safety for navigation, bindable properties, converters, behaviors, dialogs, data templates, and more in a way that enables developers to code faster, safer, and with less lines.
 
