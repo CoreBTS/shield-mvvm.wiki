@@ -1,0 +1,1 @@
+# Shield MVVM - Data Templates
