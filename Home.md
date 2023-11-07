@@ -6,9 +6,9 @@ CoreBTS's ShieldMVVM is a .NET MAUI MVVM framework that provides type-safety for
 This wiki will go over all the concepts and support that Shield MVVM brings to developers. If you have any questions, please don't hesitate to ask!
 
 ## [Setup]
-In order to hookup the Navigation, Pages, and Dialogs, a developer must call .UseShieldMVVM() off the MauiAppBuilder at the start of the program. Dialogs also require CommunityToolkit, so developers must also call .UseMauiCommunityToolkit(). See details on the parameters.
+In order to hookup the Navigation, Pages, and Dialogs, a developer must call .UseShieldMVVM() off the MauiAppBuilder at the start of the program. Dialogs also require CommunityToolkit, so developers must also call .UseMauiCommunityToolkit(). 
 
-[See more...](setup)
+[See details on the parameters...](setup)
 
 ## [Navigation](navigation)
 By wrapping Microsoft MAUI's navigation, developers can do ViewModel-to-ViewModel navigation. Developers can also pass typed arguments to send data to the next ViewModel and even a typed result back when the user navigates back. The code can await where the navigation took place and the result will come back to that spot in code.
