@@ -104,3 +104,5 @@ Third example:
 ```csharp
 public class SomeOtherDialogViewModel: DialogViewModelBase<SomeOtherDialogArgs, SomeOtherDialogResult> {...}
 ```
+
+Each DialogViewModelBase has a built in CloseCommand that should be used to ultimately close the dialog and return control back to the caller. If the dialog returns a result, then you simply have to implement the GetResultAsync method that the CloseCommand will automatically call to return the result.
