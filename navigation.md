@@ -84,6 +84,23 @@ This third example will wait until the Popup is closed before continuing, allowi
 
 Since there are no constraints on neither the Parameter nor the Result, there isn't a good way to Navigate to a View Model that returns a result but needs no parameter. In this instance, please use the "EmptyArgs" class provided in order to fulfill all the generic parameters.
 ```csharp
-var result = await NavigationService.ShowDialogPopupAsync<SomeOtherViewModel, EmptyArgs, SomeResult>(EmptyArgs.Create());
+var result = await NavigationService.ShowDialogPopupAsync<SomeOtherDialogViewModel, EmptyArgs, SomeOtherDialogArgs>(EmptyArgs.Create());
 SomeValue = result.SomeValue;
+```
+
+When a ViewModel is defined, the developer must use the appropriate base class that forces these generics. This will use a specific interface for that ViewModel, which will ensure calling only the correct version or else the code will not compile (type-safe). For each case, this is what SomeOtherDialogViewModel's base class inheritance would look like:
+
+First example:
+```csharp
+public class SomeOtherDialogViewModel: DialogViewModelBase {...}
+```
+
+Second example:
+```csharp
+public class SomeOtherDialogViewModel: DialogViewModelBase<SomeOtherDialogArgs> {...}
+```
+
+Third example:
+```csharp
+public class SomeOtherDialogViewModel: DialogViewModelBase<SomeOtherDialogArgs, SomeOtherDialogResult> {...}
 ```
