@@ -55,3 +55,23 @@ await GoBackAsync(new SomeOtherResult(Counter), token);
 ```
 
 ## ShowDialogPopupAsync
+
+Similar to NavigateToAsync, ShowDialogPopupAsync has three different methods that take different generic parameters. The first one only takes the ViewModel to popup. If the ViewModel doesn't return anything and needs no input setup, this is the one to call. The code would look like this:
+
+```csharp
+await NavigationService.ShowDialogPopupAsync<SomeOtherDialogViewModel>();
+```
+
+The second example takes a generic parameter where specific data can be passed in to setup the new ViewModel. The code would look like this:
+
+```csharp
+await NavigationService.ShowDialogPopupAsync<SomeOtherDialogViewModel, SomeOtherDialogArgs>(new SomeOtherDialogArgs(Counter));
+```
+
+The last example takes generic parameters for the parameter data and the result being returned. The code would look like this:
+
+```csharp
+var result = await NavigationService.ShowDialogPopupAsync<SomeOtherDialogViewModel, SomeOtherDialogArgs, SomeDialogResult>(new SomeOtherDialogArgs(Counter));
+SomeValue = result.SomeValue;
+```
+This third example will wait until the Popup is closed before continuing, allowing the result to be used inline. 
