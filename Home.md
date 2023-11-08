@@ -10,6 +10,21 @@ In order to hookup the Navigation, Pages, and Dialogs, a developer must call .Us
 
 [See details on the parameters...](setup)
 
+## [ViewModels](view-models)
+With Shield MVVM, View Models are the "central" part to the whole system and are important as a generic parameter to everything else. Whether you are navigating, showing a page, or binding property values, developers will use the provided View Model (or its interfaces) to get everything hooked up.
+
+[See more...](view-models)
+
+## [ContentPageBase](content-page-base)
+All XAML pages will need to inherit from ContentPageBase<> where the generic parameter is an IPageViewModelBase (or inheirt from PageViewModelBase) the page is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
+
+[See more...](content-page-base)
+
+## [DialogPageBase](dialog-page-base)
+All XAML dialogs will need to inherit from DialogPageBase<> where the generic parameter is an IDialogViewModelBase (or inherit from DialogViewModelBase) the dialog is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
+
+[See more...](dialog-page-base)
+
 ## [Navigation](navigation)
 By wrapping Microsoft MAUI's navigation, developers can do ViewModel-to-ViewModel navigation. Developers can also pass typed arguments to send data to the next ViewModel and even a typed result back when the user navigates back. The code can await where the navigation took place and the result will come back to that spot in code.
 
