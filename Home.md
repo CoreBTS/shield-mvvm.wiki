@@ -16,12 +16,12 @@ With Shield MVVM, View Models are the "central" part to the whole system and are
 [See more...](view-models)
 
 ## [ContentPageBase](content-page-base)
-All XAML pages will need to inherit from ContentPageBase<> where the generic parameter is an IPageViewModelBase (or inheirt from PageViewModelBase) the page is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
+All XAML pages will need to inherit from ContentPageBase<> where the generic parameter is an IPageViewModelBase (can use PageViewModelBase) the page is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
 
 [See more...](content-page-base)
 
 ## [DialogPageBase](dialog-page-base)
-All XAML dialogs will need to inherit from DialogPageBase<> where the generic parameter is an IDialogViewModelBase (or inherit from DialogViewModelBase) the dialog is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
+All XAML dialogs will need to inherit from DialogPageBase<> where the generic parameter is an IDialogViewModelBase (can use DialogViewModelBase) the dialog is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
 
 [See more...](dialog-page-base)
 
