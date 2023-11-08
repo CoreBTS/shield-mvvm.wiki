@@ -24,6 +24,12 @@ SomeValue = result.SomeValue;
 ```
 This third example will wait until the NavigateBackAsync method is called on the SomeOtherViewModel class before continuing, allowing the result to be used inline. 
 
+Since there are no constraints on neither the Parameter nor the Result, there isn't a good way to Navigate to a View Model that returns a result but needs no parameter. In this instance, please use the "EmptyArgs" class provided in order to fulfill all the generic parameters.
+```csharp
+var result = await NavigationService.NavigateToAsync<SomeOtherViewModel, EmptyArgs, SomeResult>(EmptyArgs.Create());
+SomeValue = result.SomeValue;
+```
+
 When a ViewModel is defined, the developer must use the appropriate base class that forces these generics. This will use a specific interface for that ViewModel, which will ensure calling only the correct version or else the code will not compile (type-safe). For each case, this is what SomeOtherViewModel's base class inheritance would look like:
 
 First example:
@@ -74,4 +80,10 @@ The last example takes generic parameters for the parameter data and the result 
 var result = await NavigationService.ShowDialogPopupAsync<SomeOtherDialogViewModel, SomeOtherDialogArgs, SomeDialogResult>(new SomeOtherDialogArgs(Counter));
 SomeValue = result.SomeValue;
 ```
-This third example will wait until the Popup is closed before continuing, allowing the result to be used inline. 
+This third example will wait until the Popup is closed before continuing, allowing the result to be used inline.
+
+Since there are no constraints on neither the Parameter nor the Result, there isn't a good way to Navigate to a View Model that returns a result but needs no parameter. In this instance, please use the "EmptyArgs" class provided in order to fulfill all the generic parameters.
+```csharp
+var result = await NavigationService.ShowDialogPopupAsync<SomeOtherViewModel, EmptyArgs, SomeResult>(EmptyArgs.Create());
+SomeValue = result.SomeValue;
+```
