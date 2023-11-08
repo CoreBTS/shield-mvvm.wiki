@@ -41,3 +41,17 @@ Third example:
 public class SomeOtherViewModel : PageViewModelBase<SomeOtherArgs, SomeOtherResult> {...}
 ```
 ## NavigateBackAsync
+
+When a ViewModel is finished with its work, NavigateBackAsync should be called. Each ViewModel has a helper method named "GoBackAsync" in order to standardize parameters more easily. The basic version and the parameter version only take a CancellationToken while the Result version requires the result to be sent back.  The code for each would look like this:
+
+First/Second example:
+```csharp
+await GoBackAsync(token);
+```
+
+Third example:
+```csharp
+await GoBackAsync(new SomeOtherResult(Counter), token);
+```
+
+## ShowDialogPopupAsync
