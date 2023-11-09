@@ -19,10 +19,30 @@ This method will only run once after the page or dialog has been closed. Develop
 ### RaisePropertyChanged
 This optional method simply calls MVVM Community Toolkit's OnPropertyChanged, but developers can override this as needed.
 
-## Basic View Model
-If no parameters need to be sent and no result needs to be returned, then the a developer should use PageViewModelBase (or DialogViewModelBase). This class takes no generic parameters
+### IsBusy
+This property is set to true right before InitializeAsync is called. This can be used to show some sort of loading indicator to the user. Developers can also set this to true/false directly when needed as well. When IsBusy changes, the IsBusyChanging event will fire.
 
-## Parameter View Model
+## Page View Model
+
+### Common Page View Model Behavior
+All Page View Models inherit from BasePageViewModelBase as Page View Models have some common functionality that Dialogs do not.
+
+#### OnViewAppearing
+This method will run every time the page the View Model is bound to appears on the screen. This method will be called at least once after the page is first shown to the user. Note that showing a popup dialog will not cause this event to fire once it closes.
+
+#### OnViewDisappearing
+This method will run every time the page the View Model is bound to disappears from the screen. Note that showing a popup dialog will NOT cause this event to fire.
+
+#### IsInitializeCalledBeforePageIsCreated
+This property, if true, will ensure the InitializeAsync method is called before the View Model is bound to the page. This allows the View Model to load data ahead of time and, in turn, allow the page to do One time bindings (instead of full bounds) to properties that wouldn't change after their initial sets. However, if a developer wants InitializeAsync to only run after the View Model is bound to the page, then this property needs to be overridden to return false. The main difference determines whether the original page or the new page is showing to the user while the loading indicator is running.
+
+### Basic View Model
+If no parameters need to be sent and no result needs to be returned, then the a developer should use PageViewModelBase. This class takes no generic parameters. This View Model only adds one new method.
+
+#### GoBackAsync
+When finished with the work on this page/View Model, simply call GoBackAsync to send the user to the previous page.
+
+### Parameter View Model
 
 
-## Result View Model
+### Result View Model
