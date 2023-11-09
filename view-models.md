@@ -37,12 +37,19 @@ This method will run every time the page the View Model is bound to disappears f
 This property, if true, will ensure the InitializeAsync method is called before the View Model is bound to the page. This allows the View Model to load data ahead of time and, in turn, allow the page to do One time bindings (instead of full bounds) to properties that wouldn't change after their initial sets. However, if a developer wants InitializeAsync to only run after the View Model is bound to the page, then this property needs to be overridden to return false. The main difference determines whether the original page or the new page is showing to the user while the loading indicator is running.
 
 ### Basic View Model
-If no parameters need to be sent and no result needs to be returned, then the a developer should use PageViewModelBase. This class takes no generic parameters. This View Model only adds one new method.
+If no parameters need to be sent and no result needs to be returned, then a developer should use PageViewModelBase. This class takes no generic parameters. This View Model only adds one new method.
 
 #### GoBackAsync
 When finished with the work on this page/View Model, simply call GoBackAsync to send the user to the previous page.
 
 ### Parameter View Model
+If a parameter needs to be sent in from the previous View Model but no data needs to be returned, then a developer should use PageViewModelBase<TParameter>. This class takes a generic parameter that can be anything. In turn, this parameter will be sent to the Prepare method in order to store this value before InitializeAsync runs.
+
+#### Prepare
+This method is called and sends in the parameter data provided from the previous View Model. It is called before InitializeAsync. Data should NOT be loaded here, just stored.
+
+#### GoBackAsync
+When finished with the work on this page/View Model, simply call GoBackAsync to send the user to the previous page.
 
 
 ### Result View Model
