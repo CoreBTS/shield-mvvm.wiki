@@ -13,8 +13,11 @@ This method will always run exactly once while navigating (or popping up). The i
 ### OnViewCreated
 This method will also only run exactly once while navigating (or popping up), but it will immediately run as soon as the View Model is tied directly to the page/dialog. There may not be much use for this sort of method, but it exists just in case.
 
-## OnViewDestroying
+### OnViewDestroying
 This method will only run once after the page or dialog has been closed. Developers can use this method to tear down anything in the View Model.
+
+### RaisePropertyChanged
+This optional method simply calls MVVM Community Toolkit's OnPropertyChanged, but developers can override this as needed.
 
 ## Basic View Model
 If no parameters need to be sent and no result needs to be returned, then the a developer should use PageViewModelBase (or DialogViewModelBase). This class takes no generic parameters
