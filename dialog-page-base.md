@@ -1,5 +1,5 @@
 # Shield MVVM - DialogPageBase<>
-All dialogs created with Shield MVVM **MUST** inherit from DialogPageBase<>. Each dialog is tied directly with its View Model in order to support showing a dialog via the NavigationService. This means that the XAML markup must also define the model it is linked to due to automatic code generation of the backing class that contains all of the controls. Thus, all dialogscreated will have a general structure of the following XAML:
+All dialogs created with Shield MVVM **MUST** inherit from DialogPageBase<>. Each dialog is tied directly with its View Model in order to support showing a dialog via the NavigationService. This means that the XAML markup must also define the model it is linked to due to automatic code generation of the backing class that contains all of the controls. Thus, all dialogs created will have a general structure of the following XAML:
 
 ```xml
 <base:DialogPageBase 
