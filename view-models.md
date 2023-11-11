@@ -43,7 +43,7 @@ When finished with the work on this page/View Model, simply call GoBackAsync to 
 If no parameters need to be sent and no result needs to be returned, then a developer should use PageViewModelBase. This class takes no generic parameters.
 
 ### Parameter View Model
-If a parameter needs to be sent in from the previous View Model but no data needs to be returned, then a developer should use PageViewModelBase<TParameter>. This class takes a generic parameter that can be anything. In turn, this parameter will be sent to the Prepare method in order to store this value before InitializeAsync runs.
+If a parameter needs to be sent in from the previous View Model but no data needs to be returned, then a developer should use PageViewModelBase< TParameter >. This class takes a generic parameter that can be anything. In turn, this parameter will be sent to the Prepare method in order to store this value before InitializeAsync runs.
 
 #### Prepare
 This method is called and sends in the parameter data provided from the previous View Model. It is called before InitializeAsync. Data should NOT be loaded here, just stored.
@@ -57,4 +57,26 @@ This method is called and sends in the parameter data provided from the previous
 #### GoBackAsync
 This method takes the TResult as a parameter, so its slightly different than the other two ViewModel types.
 
-# Dialog View Model
+## Dialog View Model
+In order to show dialogs, MAUI Community Toolkit is used.
+
+### Common Page View Model Behavior
+All Dialog View Models inherit from BaseDialogViewModelBase as Dialog View Models have some common functionality that Pages do not.
+
+#### CloseCommand
+A built in command is available to bind directly to in order to close the dialog. This will call the CloseDialog method.
+
+#### CloseDialog
+This method will simply invoke the Close event. The NavigationService is listening for this event in order to call MAUI Community Toolkit's Popup Close method on the developers behalf.
+
+#### Close Event
+Since a dialog is shown as a temporary item, there is no navigate back for it. Instead, there is a Close event that must fire in order for the NavigationService to close the Popup directly.
+
+### Basic View Model
+If no parameters need to be sent and no result needs to be returned, then a developer should use DialogViewModelBase. This class takes no generic parameters.
+
+### Parameter View Model
+If a parameter needs to be sent in from the previous View Model but no data needs to be returned, then a developer should use DialogViewModelBase< TParameter >. This class takes a generic parameter that can be anything. In turn, this parameter will be sent to the Prepare method in order to store this value before InitializeAsync runs.
+
+#### Prepare
+This method is called and sends in the parameter data provided from the previous View Model. It is called before InitializeAsync. Data should NOT be loaded here, just stored.
