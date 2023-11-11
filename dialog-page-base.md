@@ -19,7 +19,7 @@ xmlns, xmlns:x, and xmls:base would always be the same, regardless of the page c
 Feel free to change base/vm prefixes to whatever standard is normally used.
 
 ## Code-Behind
-See [ContentBasePage<>](content-base-page#code-behind) for a summary.
+See [ContentPageBase<>](content-page-base#code-behind) for a summary.
 
 ### Example
 The following is a small example of what a code-behind file would look like, utilizing Shield MVVM's style.
