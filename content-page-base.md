@@ -14,7 +14,7 @@ All pages created with Shield MVVM **MUST** inherit from ContentBasePage<>. Each
 
 </base:ContentPageBase>
 ```
-xmlns, xmlns:x, and xmls:base would always be the same, regardless of the page created. x:Class is the page that was just created. xmlmns:vm defines the location where the ViewModel the page inherits from is located. x:TypeArguments are used to fill in the generic part of ContentPageBase<> with the View Model this page is tied to. Finally, while not necessary due to the bindings now defined in the code-behind, x:DataType defines what View Model the page's intellisense should use when filling in data for {Binding} in the XAML file.
+xmlns, xmlns:x, and xmls:base would always be the same, regardless of the page created. x:Class is the page that was just created. xmlmns:vm defines the location where the ViewModel the page inherits from is located. x:TypeArguments are used to fill in the generic part of ContentPageBase<> with the View Model this page is tied to. Finally, while not necessary due to the bindings now defined in the code-behind, x:DataType defines what View Model the page's Intellisense should use when filling in data for {Binding} in the XAML file.
 
 Feel free to change base/vm prefixes to whatever standard is normally used.
 
