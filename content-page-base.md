@@ -69,18 +69,7 @@ This method will run as part of the constructor logic, unless you override RunSe
 
 Inside of SetupBindings, the Binder helper property should be called. First, Binder.WithControl is called and the control being bound is passed in. Then, .Once is called if the property is set once and never changes or .For is called to do a true binding setup. 
 
-Either way, the first parameter of these two methods is a lambda specifying which bindable property to bind to. All of them will start with the "Bind" prefix so they are easier to find in Intellisense. 
-
-The second parameter being sent in is the View Model. For .Once, anything on the VM or even just some random hard-coded value can be used. For ".For", however, this will become an expression that is used later to bind the proper path to the View Model, so an actual property on the View Model must be specified. Shield MVVM does allow for nesting, but just realize that a nested property's containing class will need to raise their own INotifyPropertyChanged events for any of those changes to come through. (e.g. vm => vm.SomeVal.ChildVal) 
-
-The final overload is for the converter. In the example above, Counter, an int, is bound to a Text field, which is a string. Since these are not the same, a converter must be called - in this case ConvertToString(). A few basic converters ship with Shield MVVM, but feel free to follow whatever naming style that is required and add more. A second overload of the converter allows the View Model to be passed as a parameter, which would look like this:
-
-```csharp
-Binder.WithControl(NumberCounter)
-    .For(c => c.BindText(), vm => vm.Counter, (c, vm) => c.ConvertToString(vm.UserCulture));
-```
-
-Finally, .Once and .For can be chained together so all bindings of a specific control can be grouped together, leaving the code easier to read and maintain. 
+See [BindingHelper](binding-helper) for more details.
 
 #### InitializeComponent
 In order to avoid tons of boiler plate code in the constructor, InitializeComponent is automatically called via reflection. Since this is a one-time call for the entire page's lifecycle, this doesn't really add any overhead.
