@@ -1,5 +1,5 @@
-# Shield MVVM - ContentBasePage<>
-All pages created with Shield MVVM **MUST** inherit from ContentBasePage<>. Each page is tied directly with its View Model in order to support View Model to View Model navigation. This means that the XAML markup must also define the model it is linked to due to automatic code generation of the backing class that contains all of the controls. Thus, all pages created will have a general structure of the following XAML:
+# Shield MVVM - ContentPageBase<>
+All pages created with Shield MVVM **MUST** inherit from ContentPageBase<>. Each page is tied directly with its View Model in order to support View Model to View Model navigation. This means that the XAML markup must also define the model it is linked to due to automatic code generation of the backing class that contains all of the controls. Thus, all pages created will have a general structure of the following XAML:
 
 ```xml
 <base:ContentPageBase 
@@ -62,7 +62,7 @@ public partial class MainPage : ContentPageBase<MainPageViewModel>
     }
 }
 ```
-The base class must be ContntBasePage<> with the VM you defined in the XAML. The View Model will be IoC injected into the Page and that View Model will be passed to the base class where all the setup logic will run for the developer. After that, the only method a developer needs to properly fill in is the SetupBindings method.
+The base class must be ContentPageBase<> with the VM you defined in the XAML. The View Model will be IoC injected into the Page and that View Model will be passed to the base class where all the setup logic will run for the developer. After that, the only method a developer needs to properly fill in is the SetupBindings method.
 
 #### SetupBindings
 This method will run as part of the constructor logic, unless you override RunSetupBindings property to return false. In that case, the developer must manually call SetupBindings themselves at some point in the future. 
