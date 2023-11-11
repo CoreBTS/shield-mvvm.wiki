@@ -20,7 +20,7 @@ All XAML pages will need to inherit from ContentPageBase<> where the generic par
 
 [See more...](content-page-base)
 
-## [Dialogs (DialogPageBase)](dialog-page-base)
+## [Dialogs (DialogPageBase<>)](dialog-page-base)
 With the help of the MAUI CommunityToolkit, developers can create dialog ViewModels and show them from a page ViewModel via the Navigation service. These dialogs can have full XAML support with full bindings as if they were a normal page. They can be built just like any other page and you can get a result back from showing them in a similar way to normal pages inside Shield MVVM. All XAML dialogs will need to inherit from DialogPageBase<> where the generic parameter is an IDialogViewModelBase (can use DialogViewModelBase) the dialog is tied to. This guarantees type-safety and allows true View Model to View Model navigation.
 
 [See more...](dialog-page-base)
@@ -31,7 +31,7 @@ By wrapping Microsoft MAUI's navigation, developers can do ViewModel-to-ViewMode
 [See more...](navigation)
 
 ## [BindingHelper](binding-helper)
-BindingHelper is a class that helps bind View Model properties to control properties via lambda expressions. There are several methods developers can call in order to do various binding, but they are all type-safe.
+BindingHelper is a class that helps bind View Model properties to control properties via lambda expressions and allows chaining. There are several methods developers can call in order to do various binding, but they are all type-safe.
 
 [See more...](binding-helper)
 
