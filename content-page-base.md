@@ -1,1 +1,2 @@
 # Shield MVVM - ContentBasePage<>
+All pages created with Shield MVVM **must **inherit from ContentBasePage<>. Each page is tied directly with its View Model in order to support View Model to View Model navigation. This means that the XAML markup must also define the model it is inheriting due to automatic code generation of the backing class that contains all of the controls.
