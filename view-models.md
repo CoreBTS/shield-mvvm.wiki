@@ -80,3 +80,15 @@ If a parameter needs to be sent in from the previous View Model but no data need
 
 #### Prepare
 This method is called and sends in the parameter data provided from the previous View Model. It is called before InitializeAsync. Data should NOT be loaded here, just stored.
+
+### Result View Model
+If a result needs to be sent back to the caller, then a developer should use DialogViewModelBase<TParameter, TResult>. Since there are no constraints on these types, TParameter will always need to be specified if a result needs to be sent back. If a TParameter isn't actually required, please use the provided "EmptyArgs" class as the type for TParameter. It can either be newed up or called via a static Create method. 
+
+#### Prepare
+This method is called and sends in the parameter data provided from the previous View Model. It is called before InitializeAsync. Data should NOT be loaded here, just stored.
+
+#### Result
+To send the result of the dialog back to the caller, a developer needs to set the Result property with the proper value. If there are different buttons/commands that cause the result to be set differently, then you can manually call CloseDialog after setting the Result property and the result will be returned as expected. However, if the built in CloseCommand is used, then the developer must override the SetResultAsync method.
+
+### SetResultAsync
+Right before returning any result for the dialog, SetResultAsync will run. The developer has one final chance to properly set the Result property before being fully returned. This method will need to call the Result set property for the data to be returned.  This allows flexibility in how the result ultimately gets returned.
