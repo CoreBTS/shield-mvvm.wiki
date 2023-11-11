@@ -1,5 +1,5 @@
 # Shield MVVM - Converters
-MAUI Converters aren't type-safe, take only one object parameter for extra input, and developers have to create a new class each time to define one for XAML bindings. Shield MVVM has its own IValueConverter that **is** type-safe and then uses generic extension methods to force the type-safety and Intellisense support on [BindingHelper](binding-helper). In addition, a GenericConverter class was created that takes callback functions that do the conversions. With this approach, developers can create simple extension methods that handle the code without the need to create tons of converter classes. These extension methods can also take fully typed and named parameters and as many as they would like. This is a simple example of how to create one:
+MAUI Converters aren't type-safe, take only one object parameter for extra input, and developers have to create a new class each time to define one for XAML bindings. Shield MVVM has its own IValueConverter that **is** type-safe and then uses generic extension methods to force the type-safety and Intellisense support on [BindingHelper](binding-helper). In addition, a GenericConverter class was created that takes callback functions that do the conversions. With this approach, developers can create simple extension methods that handle the code without the need to create tons of converter classes. These extension methods can any number of parameters that are also fully typed and named. Here is an example of how to create one:
 
 ```csharp
 using System.Globalization;
@@ -22,7 +22,7 @@ If a developer was trying to set an int View Model property to a string Bind met
 ```csharp
 Binder.WithControl(Counter)
     .For(c => c.BindText(), vm => vm.Counter, 
-        c => GenericConverter<int, string>.Create(value => value.ToString()));
+        c => GenericConverter<int, string>.Create(value => (value + 1).ToString()));
 ```
 
 The ConvertBack method is optional, but if the bindable property is two-way, then the code will most likely crash at run-time.
