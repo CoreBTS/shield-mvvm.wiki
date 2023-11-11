@@ -84,3 +84,6 @@ Finally, .Once and .For can be chained together so all bindings of a specific co
 
 #### InitializeComponent
 In order to avoid tons of boiler plate code in the constructor, InitializeComponent is automatically called via reflection. Since this is a one-time call for the entire page's lifecycle, this doesn't really add any overhead.
+
+#### SetControlTemplate
+MAUI allows a page to be wrapped with another page called a Control Template. If the page needs to be wrapped, override the SetControlTemplate and set the ControlTemplate property with the proper value. The constructor calls it in a specific order to make sure everything is hooked up correctly.
