@@ -28,3 +28,9 @@ Binder.WithControl(NumberCounter)
 Once has all the same overloads and parameters as .For, but it has one significant difference. It will set the value as is just once. Also, the second parameter can be any hard-coded value and doesn't need to be a View Model path expression.
 
 .Once and .For can be chained together so all bindings of a specific control can be grouped together, leaving the code easier to read and maintain.
+
+## Converters
+Converters can be used by both .Once and .For. See more information [here](converters).
+
+## Behavior
+Behaviors are similar to BindableProperties, so a generic version can also be applied here. It has similar overloads as the converters do. See [Behaviors](behaviors).
