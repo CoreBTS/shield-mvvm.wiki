@@ -1,1 +1,0 @@
-# Shield MVVM - Dialogs
