@@ -65,7 +65,7 @@ The biggest difference here is that the constructor doesn't take a model. It is 
 BindingHelper has some special methods specifically for lists in order to setup all the appropriate bindings.
 
 ### .ForTemplate
-The first method allows users to bind the list of items to the list with type-safety. First, the list parameter from the View Model is given and second is the static ItemTemplate property from the cell that was created. Since the control has a reference to itself, a static ItemTemplate property can return the needed data.  The binding from the page containing the list would look like this:
+The first method allows users to bind the list of items to the list with type-safety. First, the list parameter from the View Model is given and second is the static ItemTemplate property from the cell that was created. Since the control has a reference to itself, a static ItemTemplate property can return the needed data. If the two types don't match, the code won't compile. The binding from the page containing the list would look like this:
 
 ```csharp
 Binder.WithControl(List)
