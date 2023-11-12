@@ -72,7 +72,7 @@ Binder.WithControl(List)
     .ForTemplate(vm => vm.AboutItems, AboutCell.ItemTemplate);
 ```
 
-However, sometimes a DataTemplateSelector is needed because the cells need to display different depending on certain data or its a mix of items. In that case, there can't be any type-safety checks as it would never be 1 to 1. However, a DataTemplateSelectorBase<> class is provided to make setting these up easier. .ForTemplate would then just take the ItemTemplate property from the DataTemplateSelector in a similar way.
+However, sometimes a DataTemplateSelector is needed because the cells need to display different depending on certain data or its a mix of items. In that case, there can't be any type-safety checks as it would never be 1 to 1. However, a DataTemplateSelectorBase<> class is provided to make setting these up easier. .ForTemplate would then just take the ItemTemplate property from the newly created DataTemplateSelector in a similar way.
 
 ### .ForSingleSelection and .ForMultiSelection
 Finally, two helper methods are added in case the list needs to support selecting items. In both cases, the developer simply has to give the command to bind to and BindingHelper takes care of the rest. For SingleSelection, the View Model command will need to take the model as a parameter. For MultiSelection, however, the built in event only works with object, so the command will need to take IList<object>, ICollection<object>, etc. for the call to work (and the CollectionView needs to be set to SelectionMode="Multiple"). Perhaps there will be a way to make that generic in the future, but not for now.  The code would look something like this:
