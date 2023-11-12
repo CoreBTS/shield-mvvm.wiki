@@ -50,10 +50,6 @@ Similar to converters, Behaviors are also made type-safe/generic. They can be ch
 
 [See more...](behaviors)
 
-## [Data Templates](data-templates)
-
-[See more...](data-templates)
-
 ## [Clickable Controls](clickable-controls)
 Some controls, like labels, don't have the ability to bind clicks out of the box. Shield MVVM exposes a generic bind method to easily wrap any control that allows for gestures. This way, developers can add BindClick to almost any control directly.
 
