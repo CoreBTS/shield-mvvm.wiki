@@ -1,6 +1,6 @@
 # Shield MVVM - View Models
 
-Shield MVVM allows for View Model to View Model navigation by building on top of MAUI's built in navigation system. In order for everything to work, developers need to to use IPageViewModel (or IDialogViewModel to show Dialogs) interface to define all their View Models. However, there are PageViewModelBase classes that can be used instead in order to not have to implement everything from scratch.
+Shield MVVM allows for View Model to View Model navigation by building on top of MAUI's built in navigation system. In order for everything to work, developers need to to use IPageViewModel (or IDialogViewModel to show Dialogs) interface to define all their View Models. However, there are PageViewModelBase and DialogViewModelBase classes that can be used instead in order to not have to implement everything from scratch.
 
 For both Pages and Dialogs, there are three different classes that take different generic parameters depending on how a View Model is being navigated to.
 
