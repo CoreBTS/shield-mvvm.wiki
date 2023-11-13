@@ -34,4 +34,4 @@ In order to avoid using the Service Locator anti-pattern and be tied to a specif
 This takes a params array of Assembly classes. Developers need to pass in all assemblies that use ContentPageBase<>, DialogPageBase<>, and IViewModelBase so all Navigation-related classes are properly registered. IViewModelBase is implemented by PageViewModelBase and DialogViewModelBase.
 
 # UseShieldMVVMNoNavigation
-If for some reason the default INavigationService doesn't work as need, a developer can register INavigationService manually and call this method instead.
+If for some reason the default INavigationService doesn't work as needed, a developer can register INavigationService manually and call this method instead.
