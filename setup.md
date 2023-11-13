@@ -1,6 +1,6 @@
 # Shield MVVM - Setup
 
-When setting up Shield MVVM, developers must call .UseMauiCommunityToolkit() on the MauiAppBuilder setup class. This method takes 2 parameters. The first sets up a callback to use the app's IoC container and the other is all the assemblies where Pages, Dialogs, and ViewModels are stored.
+When setting up Shield MVVM, developers must call .UseMauiCommunityToolkit() on the MauiAppBuilder setup clas, then you can call .UseShieldMVVM(...). This method takes 2 parameters. The first sets up a callback to use the app's IoC container and the other is all the assemblies where Pages, Dialogs, and ViewModels are stored.
 
 ## IoC Parameter
 In order to avoid using the Service Locator anti-pattern and be tied to a specific IoC implementation, the first parameter is a function that takes a type and returns a dynamic instance. For the basic Microsoft implementation, a developer needs to define a static variable that has a reference to the IServiceProvider result.  The code would look something like this:
